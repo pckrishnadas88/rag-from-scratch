@@ -400,54 +400,6 @@ Question:
 # 6. Main application
 # --------------------------------------------------
 
-# def main():
-
-#     # Load document chunks.
-#     chunks = load_document_chunks()
-
-#     if not chunks:
-#         print("No documents found in the docs directory.")
-#         return
-
-#     # Generate embeddings once when the application starts.
-#     chunk_embeddings = generate_embeddings(chunks)
-
-#     print(f"Indexed {len(chunks)} document chunks.")
-#     print("Ask questions about your documents.")
-#     print("Type 'exit' to quit.\n")
-
-#     while True:
-
-#         question = input("Ask: ").strip()
-
-#         if question.lower() in ("exit", "quit"):
-#             break
-
-#         if not question:
-#             continue
-
-#         # Find relevant document chunks.
-#         relevant_chunks = retrieve_relevant_chunks(
-#             question,
-#             chunks,
-#             chunk_embeddings,
-#         )
-
-#         # Combine retrieved chunks into context.
-#         context = "\n\n".join(relevant_chunks)
-
-#         # Build the final prompt.
-#         prompt = build_prompt(question, context)
-
-#         # Generate and display the answer.
-#         answer = generate_answer(prompt)
-
-#         print(f"\nAnswer:\n{answer}\n")
-
-
-# if __name__ == "__main__":
-#     main()
-
 def main():
 
     # Load document chunks from all Markdown files.

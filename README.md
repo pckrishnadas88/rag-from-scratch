@@ -179,13 +179,20 @@ The project includes two sample knowledge documents:
 - `employee-handbook.md`
 - `operations-guide.md`
 
-Try asking questions from different topics.
+Try asking questions from different topics to explore how the RAG pipeline retrieves relevant information.
 
 ### Employee Handbook
 
 - What is the company's remote work policy?
 - How many days of annual leave are employees entitled to?
 - What is the procedure for requesting leave?
+- What are the company's working hours?
+- What is the company's policy on sick leave?
+- Are employees allowed to work remotely every day?
+- Who should employees contact if they have workplace concerns?
+- What are the expectations regarding employee attendance?
+- What should an employee do when they need time off?
+- What benefits are available to employees?
 
 ### Operations Guide
 
@@ -193,13 +200,49 @@ Try asking questions from different topics.
 - What should staff do if equipment stops working?
 - Who is allowed to place supplier orders?
 - What should the closing team do at the end of the day?
+- What milk alternatives are available?
+- How should staff handle customer food allergies?
+- What should employees do if a customer receives an incorrect order?
+- How should perishable ingredients be stored?
+- What information should be included in the inventory log?
+- Who is responsible for checking stock levels?
+- What should staff do if an ingredient appears spoiled?
+- What should employees do before submitting a customer order?
+- Which tasks must be completed before closing the restaurant?
+- Are staff allowed to attempt electrical repairs?
 
 ### Questions Across Multiple Documents
 
+These questions explore retrieval across different knowledge areas.
+
 - What are the responsibilities of employees and shift supervisors?
 - What procedures should staff follow when handling problems?
+- How do employees communicate workplace issues compared with operational issues?
+- What responsibilities involve reporting problems to a supervisor?
+- What procedures require employees to follow established company guidelines?
+- How are employee responsibilities different from shift supervisor responsibilities?
 
-The application searches across chunks from all Markdown documents. Answers depend on the information available in those documents and the chunks retrieved.
+### Questions Requiring Multiple Facts
+
+These questions help explore whether the retrieved context contains enough information to answer questions involving multiple details.
+
+- What are the steps for handling an incorrect customer order, and who makes the final decision?
+- What information must be recorded when checking inventory?
+- What should the closing team do with leftover ingredients and equipment?
+- What precautions should staff follow when storing food and handling allergies?
+- What actions should staff take when equipment becomes unsafe to use?
+
+### Questions Outside the Knowledge Base
+
+These questions help observe how the application responds when the requested information is not available in its documents.
+
+- What is Byte Bistro's annual revenue?
+- Who founded Byte Bistro?
+- How many restaurant branches does Byte Bistro operate?
+- What is the company's employee health insurance provider?
+- What is the Wi-Fi password at Byte Bistro?
+
+The application searches across chunks from all Markdown documents. Answers depend on the information available in those documents and the chunks retrieved. Questions outside the knowledge base are useful for observing whether the model follows the instruction to avoid unsupported answers.
 
 ## Understanding the Core RAG Concepts
 
@@ -311,6 +354,35 @@ Some ideas for extending the project:
 - Evaluate retrieval quality and answer accuracy.
 - Integrate a vector database such as ChromaDB or Qdrant.
 - Expose the RAG pipeline through a FastAPI application.
+
+## Running Tests
+
+This project includes unit tests using **pytest** to verify the core RAG pipeline without requiring a running Ollama server.
+
+The Ollama API calls are mocked during testing, making the tests fast and independent of the local LLM.
+
+### Install the test dependency
+
+```bash
+uv add --dev pytest
+```
+
+### Run the tests
+
+```bash
+uv run python -m pytest -v
+```
+
+### Test coverage
+
+| Test file | What it tests |
+|---|---|
+| `test_document_loading.py` | Markdown loading, paragraph splitting and empty paragraphs |
+| `test_embeddings.py` | Embedding generation, NumPy conversion and HTTP error handling |
+| `test_retrieval.py` | Cosine similarity ranking and `top_k` selection |
+| `test_prompt.py` | Prompt construction, context and question handling |
+
+The tests focus on the individual components of the RAG pipeline. They use mocked responses rather than making real requests to Ollama.
 
 ## Credits and Learning Resources
 
