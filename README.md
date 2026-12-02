@@ -131,7 +131,7 @@ rag-from-scratch/
 │   ├── employee-handbook.md
 │   └── operations-guide.md
 │
-├── rag.py
+├── rag_app.py
 ├── debug.py
 ├── README.md
 └── pyproject.toml
@@ -139,7 +139,7 @@ rag-from-scratch/
 
 ### Main Files
 
-- `rag.py` – Contains the document loading, chunking, embedding generation, retrieval, prompt construction, and answer generation logic.
+- `rag_app.py` – Contains the document loading, chunking, embedding generation, retrieval, prompt construction, and answer generation logic.
 - `debug.py` – Contains debugging helpers for inspecting the RAG pipeline.
 - `docs/` – Contains the Markdown documents used as the knowledge source.
 
@@ -150,7 +150,7 @@ Start Ollama first, ensuring the required models are available.
 Run the application:
 
 ```bash
-uv run rag.py
+uv run rag_app.py
 ```
 
 You should see a welcome message:
